@@ -1,0 +1,13 @@
+[tool.poetry]
+name = "scrapy-blog-scraper"
+version = "0.1.0"
+description = "A Scrapy project to scrape blog posts"
+authors = ["watayoshi1984 <w.yoshiki1984@gmail.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+scrapy = "^2.11.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
