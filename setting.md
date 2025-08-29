@@ -28,6 +28,13 @@
   ```powershell
   $env:PATH += ";C:\Users\<ユーザー名>\AppData\Roaming\Python\Scripts"
   ```
+  ※実行できない場合は、
+    ```powershell
+    # どこにインストールされたのかを確認するコマンド
+    pip show poetry
+    # 絶対パスを指定して再インストール
+  C:\Users\<ユーザー名>\AppData\Roaming\Python\Python311\Scripts\poetry.exe install
+  ```
 
 ## 4. Poetry の初期化
 
@@ -91,3 +98,18 @@
   ```bash
   git push -u origin master
   ```
+
+# どうしてもpoetryをインストールしてもパスを通してもうまくいかない場合
+1. インストールした場所を確認する
+2. プロジェクトフォルダーに移動する
+3. インストールされた場所の絶対パスを使用して再インストールする
+4. 絶対パスを使用して初期化を行う
+
+# poetryのパスを確認する
+pip show poetry 
+# 絶対パスを確認する（winはappdata/roming/python/配下にいることが多い）
+Get-ChildItem -Path C:\Users\<ユーザー名>\AppData\Roaming\Python -Recurse -Name poetry*
+# 念のため環境変数を追加する（パスを通す）
+$env:PATH += ";C:\Users\<ユーザー名>\AppData\Roaming\Python\Scripts"
+# プロジェクトフォルダーに移動し、絶対パスを使用してshellを実行
+cd c:\Users\<ユーザー名>\<プロジェクトフォルダー名> && C:\Users\<ユーザー名>\AppData\Roaming\Python\Python311\Scripts\poetry.exe shell
